@@ -107,12 +107,12 @@ function openUnit(i){
   const related=questions.find(q=>q.topic===u.theme||u.theme.includes(q.topic));
   const same=libraryUnits.map((v,j)=>({...v,i:j})).filter(v=>v.g===u.g);
   const worked=libraryWorked[u.title];
-  const exam=examNotes[u.g];
+  const exam=unitNotes[i];
   document.querySelector('#app').innerHTML=`<div class="page-head"><div><div class="eyebrow">${u.area} / ${u.theme}</div><h1>${u.title}</h1><p>小単元 ${u.n+1} / ${same.length} ・ ${priorityNames[u.priority]}</p></div><button class="btn light" id="unitBack">← 一覧</button></div>
   <div class="reading-layout"><article class="card textbook">
   ${[['学習の目的',`${u.theme}の中で「${u.title}」を理解し、条件に応じて処理を選べるようにします。`],['基本の考え方',u.concept],['例題を読み解く',u.example],['解くときの確認',`まず問題文から「${u.title}」に関係する条件、数量、金額、時点を整理します。次に基本の考え方を当てはめ、例題の結果と照らして処理の向きや単位を確かめます。`],['間違えやすいポイント',u.warning]].map(([h,t],n)=>`<section class="text-section"><div class="section-kicker">0${n+1}</div><div><h2>${h}</h2><div class="prose">${t}</div></div></section>`).join('')}
   ${worked?`<section class="text-section"><div class="section-kicker">例</div><div><h2>例題の解き方を詳しく</h2><div class="prose">${worked}</div></div></section>`:''}
-  <section class="text-section check-section"><div class="section-kicker">問</div><div><h2>本試験を想定した出題例</h2><p class="library-note">「${u.theme}」のオリジナル練習問題です。実際の過去問ではありません。</p><div class="prose">${exam[0]}</div><details class="answer-reveal"><summary>解答と解き方を見る</summary><p class="prose"><b>解答</b><br>${exam[1]}</p><div class="prose"><b>解き方</b><br>${exam[2]}</div></details></div></section>
+  <section class="text-section check-section"><div class="section-kicker">問</div><div><h2>本試験を想定した出題例</h2><p class="library-note">「${u.title}」のオリジナル練習問題です。実際の過去問ではありません。</p><div class="prose">${exam[0]}</div><details class="answer-reveal"><summary>解答と解き方を見る</summary><p class="prose"><b>解答</b><br>${exam[1]}</p><div class="prose"><b>解き方</b><br>${exam[2]}</div></details></div></section>
   <div class="lesson-end"><button class="btn light" id="unitDone">${(state.learnedUnits||[]).includes(i)?'✓ 学習済み':'学習済みにする'}</button>${related?`<button class="btn" id="unitPractice">関連問題 →</button>`:''}</div>
   <div class="lesson-pager">${same.map(v=>`<button class="btn light small" data-jump="${v.i}" ${v.i===i?'disabled':''}>${v.title}</button>`).join('')}</div></article>
   <aside class="card side-panel reading-aside"><h3>${u.theme}</h3>${same.map(v=>`<p><button class="unit-link" data-jump="${v.i}">${v.title}</button></p>`).join('')}</aside></div>`;
